@@ -1,0 +1,248 @@
+{
+ "note": "Données d'exemple pour le mode démo (sans base de données). Aucune n'est réelle.",
+ "shops": [
+  {
+   "id": "d1",
+   "type": "parts_shop",
+   "name": "Pièces Auto El Harrach",
+   "wilaya_code": 16,
+   "commune_id": 581,
+   "address": "شارع الاستقلال، قرب السوق",
+   "services": [
+    "قطع أصلية",
+    "توصيل 69 ولاية"
+   ],
+   "brands": [
+    "Renault",
+    "Dacia",
+    "Peugeot"
+   ],
+   "is_verified": true,
+   "opens_at": "08:00",
+   "closes_at": "19:00",
+   "description": "محل قطع غيار لرونو وداسيا وبيجو. أصلي ومضمون.",
+   "whatsapp": "+213661000001",
+   "phone": "+213661000001"
+  },
+  {
+   "id": "d2",
+   "type": "parts_shop",
+   "name": "Saidi Pièces",
+   "wilaya_code": 9,
+   "commune_id": 290,
+   "address": "حي 200 مسكن",
+   "services": [
+    "قطع مستعملة (كاس)",
+    "ماركات مضمونة"
+   ],
+   "brands": [
+    "Hyundai",
+    "Kia",
+    "Chery"
+   ],
+   "is_verified": false,
+   "opens_at": "08:30",
+   "closes_at": "18:30",
+   "description": "قطع كورية وصينية، جديدة ومستعملة.",
+   "whatsapp": "+213661000002"
+  },
+  {
+   "id": "d3",
+   "type": "garage",
+   "name": "Benali Auto",
+   "wilaya_code": 16,
+   "commune_id": 558,
+   "address": "المنطقة الصناعية",
+   "services": [
+    "ميكانيك",
+    "ديزل",
+    "دياغنوستيك"
+   ],
+   "brands": [
+    "Renault",
+    "Dacia"
+   ],
+   "is_verified": true,
+   "opens_at": "08:00",
+   "closes_at": "18:00",
+   "description": "ميكانيك عامة وديزل، أسعار معلّقة وفاتورة.",
+   "whatsapp": "+213661000003"
+  },
+  {
+   "id": "d4",
+   "type": "garage",
+   "name": "Yacine Électricité Auto",
+   "wilaya_code": 16,
+   "commune_id": 573,
+   "address": "",
+   "services": [
+    "كهرباء",
+    "دياغنوستيك",
+    "كليماتيزور"
+   ],
+   "brands": [],
+   "is_verified": false,
+   "opens_at": "09:00",
+   "closes_at": "18:00",
+   "description": "إلكتريسيان أوطو، يتنقل للدار.",
+   "whatsapp": "+213661000004"
+  },
+  {
+   "id": "d5",
+   "type": "garage",
+   "name": "Lavage Cherchell",
+   "wilaya_code": 42,
+   "commune_id": 1364,
+   "address": "مدخل المدينة",
+   "services": [
+    "لافاج",
+    "بوليساج"
+   ],
+   "brands": [],
+   "is_verified": false,
+   "opens_at": "07:00",
+   "closes_at": "20:00",
+   "description": "لافاج كامل داخل وبرّا، وبوليساج.",
+   "whatsapp": "+213661000005"
+  },
+  {
+   "id": "d6",
+   "type": "tow",
+   "name": "Dépannage Hamid",
+   "wilaya_code": 16,
+   "commune_id": 603,
+   "address": "",
+   "services": [
+    "بلاطو",
+    "24/24",
+    "الأوطوروت"
+   ],
+   "brands": [],
+   "is_verified": true,
+   "opens_at": null,
+   "closes_at": null,
+   "description": "دباناج ليل ونهار، الجزائر والبليدة وبومرداس.",
+   "whatsapp": "+213661000006",
+   "phone": "+213661000006"
+  },
+  {
+   "id": "d7",
+   "type": "tow",
+   "name": "SOS Auto Mitidja",
+   "wilaya_code": 9,
+   "commune_id": 288,
+   "address": "",
+   "services": [
+    "بلاطو",
+    "ميكانيسيان في الطريق"
+   ],
+   "brands": [],
+   "is_verified": false,
+   "opens_at": null,
+   "closes_at": null,
+   "description": "",
+   "whatsapp": "+213661000007"
+  },
+  {
+   "id": "d8",
+   "type": "dealer",
+   "name": "Auto Mitidja Showroom",
+   "wilaya_code": 9,
+   "commune_id": 290,
+   "address": "الطريق الوطني رقم 1",
+   "services": [
+    "سيارات مستعملة",
+    "نقبل التبديل"
+   ],
+   "brands": [
+    "Renault",
+    "Hyundai",
+    "Fiat"
+   ],
+   "is_verified": true,
+   "opens_at": "09:00",
+   "closes_at": "18:00",
+   "description": "معرض سيارات مستعملة، الوراق مأكدة.",
+   "whatsapp": "+213661000008"
+  },
+  {
+   "id": "d9",
+   "type": "parts_shop",
+   "name": "Oran Pièces Express",
+   "wilaya_code": 31,
+   "commune_id": 1131,
+   "address": "",
+   "services": [
+    "قطع أصلية",
+    "توصيل 69 ولاية"
+   ],
+   "brands": [
+    "Toyota",
+    "Nissan"
+   ],
+   "is_verified": false,
+   "opens_at": "08:00",
+   "closes_at": "18:00",
+   "description": "",
+   "whatsapp": "+213661000009"
+  },
+  {
+   "id": "d10",
+   "type": "garage",
+   "name": "Garage Bou Saâda",
+   "wilaya_code": 68,
+   "commune_id": 1006,
+   "address": "",
+   "services": [
+    "ميكانيك",
+    "طولة وبانتير"
+   ],
+   "brands": [],
+   "is_verified": false,
+   "opens_at": "08:00",
+   "closes_at": "17:00",
+   "description": "",
+   "whatsapp": "+213661000010"
+  },
+  {
+   "id": "d11",
+   "type": "garage",
+   "name": "Kolea Lavage Pro",
+   "wilaya_code": 42,
+   "commune_id": 1372,
+   "address": "",
+   "services": [
+    "لافاج",
+    "لافاج للدار"
+   ],
+   "brands": [],
+   "is_verified": false,
+   "opens_at": "08:00",
+   "closes_at": "19:00",
+   "description": "",
+   "whatsapp": "+213661000011"
+  },
+  {
+   "id": "d12",
+   "type": "parts_shop",
+   "name": "Constantine Auto Pièces",
+   "wilaya_code": 25,
+   "commune_id": 891,
+   "address": "",
+   "services": [
+    "قطع أصلية",
+    "ماركات مضمونة"
+   ],
+   "brands": [
+    "Peugeot",
+    "Citroën",
+    "Renault"
+   ],
+   "is_verified": true,
+   "opens_at": "08:00",
+   "closes_at": "18:30",
+   "description": "",
+   "whatsapp": "+213661000012"
+  }
+ ]
+}

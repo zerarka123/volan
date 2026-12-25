@@ -154,3 +154,74 @@ insert into listings (owner_id, kind, title, price_dzd, wilaya_code, commune_id)
           (select id from communes where wilaya_code = 42 and name_fr ilike 'Cherchell%' limit 1));
 select 'COMMUNE TESTS PASSED' as result;
 rollback;
+
+-- =====================================================================
+-- Version web : saisie des activités par l'équipe et inscription publique
+-- =====================================================================
+begin;
+insert into auth.users values ('00000000-0000-0000-0000-0000000000f1'),('00000000-0000-0000-0000-0000000000f2');
+insert into profiles (id, full_name, phone, role) values
+  ('00000000-0000-0000-0000-0000000000f1','فريق volan',null,'moderator'),
+  ('00000000-0000-0000-0000-0000000000f2','زبون عادي','+213550000002','user');
+create function pg_temp.as_user(u text) returns void language sql as $$ select set_config('request.jwt.claim.sub', u, true); $$;
+
+-- S1) Un visiteur (sans compte) propose son magasin
+set local role anon; select pg_temp.as_user('');
+insert into shop_submissions (type, name, whatsapp, wilaya_code, commune_id, services)
+  values ('parts_shop','Pièces Cherchell','+213661112233',42,(select id from communes where wilaya_code=42 and name_fr ilike 'Cherchell%'),'{Renault,Dacia}');
+do $$ begin
+  begin
+    if exists (select 1 from shop_submissions) then raise exception 'FAIL S1: anon reads submissions'; end if;
+  exception when insufficient_privilege then null; end;
+end $$;
+-- S2) Anti-spam : 4e proposition du même numéro refusée
+insert into shop_submissions (type, name, whatsapp, wilaya_code) values ('garage','G2','+213661112233',42),('garage','G3','+213661112233',42);
+do $$ begin
+  begin insert into shop_submissions (type, name, whatsapp, wilaya_code) values ('garage','G4','+213661112233',42);
+        raise exception 'FAIL S2: spam not limited';
+  exception when raise_exception then if sqlerrm like 'FAIL%' then raise; end if; end; end $$;
+
+-- S3) L'équipe valide -> activité publique, numéro protégé
+set local role authenticated; select pg_temp.as_user('00000000-0000-0000-0000-0000000000f1');
+select admin_approve_submission((select id from shop_submissions where name = 'Pièces Cherchell'), true);
+-- S4) L'équipe saisit un garage directement, sans propriétaire
+insert into businesses (id, type, name, wilaya_code, created_by)
+  values ('60000000-0000-0000-0000-000000000001','garage','Garage Nour',16,'00000000-0000-0000-0000-0000000000f1');
+insert into business_contacts (business_id, whatsapp, phone) values ('60000000-0000-0000-0000-000000000001','+213770001122','+21323456789');
+do $$ declare s jsonb; begin
+  s := admin_shop_stats();
+  if (s->>'shops_active')::int <> 2 or (s->>'pending_submissions')::int <> 2 then raise exception 'FAIL S4: %', s; end if;
+end $$;
+
+-- S5) Un utilisateur normal ne lit pas les numéros, mais voit l'activité
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000f2');
+do $$ begin
+  if exists (select 1 from business_contacts) then raise exception 'FAIL S5a: contacts leak'; end if;
+  if (select count(*) from public_businesses where has_whatsapp) <> 2 then raise exception 'FAIL S5b: public list'; end if;
+end $$;
+-- S6) Un visiteur clique WhatsApp -> numéro + message, clic compté
+set local role anon; select pg_temp.as_user('');
+do $$ declare r record; begin
+  begin
+    if exists (select 1 from business_contacts) then raise exception 'FAIL S6a: anon reads contacts'; end if;
+  exception when insufficient_privilege then null; end;
+  select * into r from contact_business('60000000-0000-0000-0000-000000000001','whatsapp');
+  if r.phone <> '+213770001122' then raise exception 'FAIL S6b: %', r.phone; end if;
+  select * into r from contact_business('60000000-0000-0000-0000-000000000001','call');
+  if r.phone <> '+21323456789' then raise exception 'FAIL S6c: %', r.phone; end if;
+end $$;
+-- S7) Un utilisateur normal ne peut pas créer une activité sans être propriétaire ni masquer celle d'un autre
+set local role authenticated; select pg_temp.as_user('00000000-0000-0000-0000-0000000000f2');
+do $$ begin
+  begin insert into businesses (type, name, wilaya_code) values ('garage','Fake',16); raise exception 'FAIL S7a';
+  exception when insufficient_privilege then null;   -- RLS : nouvelle ligne refusée
+  end;
+  update businesses set status = 'hidden' where id = '60000000-0000-0000-0000-000000000001';
+end $$;
+reset role;
+do $$ begin
+  if (select status from businesses where id = '60000000-0000-0000-0000-000000000001') <> 'active' then raise exception 'FAIL S7b'; end if;
+  if (select count(*) from events where type in ('whatsapp_click','call_click') and business_id is not null) <> 2 then raise exception 'FAIL S7c'; end if;
+end $$;
+select 'SHOP TESTS PASSED' as result;
+rollback;
